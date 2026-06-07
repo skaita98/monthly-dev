@@ -3,8 +3,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import { statsApi } from '../lib/api';
 import ProgressBar from './ProgressBar';
+import AnalyticsView from './AnalyticsView';
 
-export default function StatsView() {
+export default function StatsView({ monthLogs }) {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -93,6 +94,10 @@ export default function StatsView() {
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="border-t border-dark-600 pt-6">
+        <AnalyticsView logs={monthLogs || []} />
       </div>
     </div>
   );

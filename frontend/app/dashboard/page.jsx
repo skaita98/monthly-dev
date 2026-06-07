@@ -246,7 +246,7 @@ export default function DashboardPage() {
         )}
 
         {tab === 'stats' && (
-          <StatsView />
+          <StatsView monthLogs={monthLogs} />
         )}
       </div>
       </div>

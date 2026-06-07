@@ -9,6 +9,7 @@ const authRoutes = require('./routes/auth');
 const logsRoutes = require('./routes/logs');
 const statsRoutes = require('./routes/stats');
 const { sendWeeklySummaries } = require('./services/weeklyEmail');
+const { sendDailyReminders } = require('./services/dailyReminder');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -74,4 +75,9 @@ app.listen(PORT, () => {
 // Every Sunday at 8:00 PM UTC
 cron.schedule('0 20 * * 0', () => {
   sendWeeklySummaries().catch(err => console.error('Weekly email cron failed:', err));
+});
+
+// Every day at 9:00 PM UTC
+cron.schedule('0 21 * * *', () => {
+  sendDailyReminders().catch(err => console.error('Daily reminder cron failed:', err));
 });

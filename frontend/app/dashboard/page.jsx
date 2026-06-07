@@ -67,6 +67,12 @@ export default function DashboardPage() {
     }
   }, [authLoading, user, router]);
 
+  // Pre-warm the backend so Stats tab doesn't cold-start fail
+  useEffect(() => {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+    fetch(`${API_URL}/health`).catch(() => {});
+  }, []);
+
   useEffect(() => {
     if (log && log.total_score === 10) {
       setShowCelebration(true);
@@ -119,7 +125,7 @@ export default function DashboardPage() {
   const isToday = selectedDate === getTodayString();
 
   return (
-    <div className="min-h-screen bg-dark-900 pb-8">
+    <div className="min-h-screen bg-dark-900">
       {showCelebration && (
         <div
           className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-dark-900/95 backdrop-blur"
@@ -136,6 +142,7 @@ export default function DashboardPage() {
         </div>
       )}
 
+      <div className="max-w-lg mx-auto min-h-screen md:border-x md:border-dark-600/60 pb-8">
       <div className="sticky top-0 z-10 bg-dark-900/95 backdrop-blur border-b border-dark-600">
         <div className="px-4 pt-4 pb-3">
           <div className="flex items-center justify-between">
@@ -241,6 +248,7 @@ export default function DashboardPage() {
         {tab === 'stats' && (
           <StatsView />
         )}
+      </div>
       </div>
     </div>
   );

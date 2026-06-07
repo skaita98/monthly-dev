@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { statsApi } from '../lib/api';
 import ProgressBar from './ProgressBar';
 
@@ -9,12 +9,16 @@ export default function StatsView() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
+  const fetchStats = useCallback(() => {
+    setLoading(true);
+    setError(null);
     statsApi.getStats()
       .then(data => setStats(data))
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => { fetchStats(); }, [fetchStats]);
 
   if (loading) {
     return (
@@ -25,16 +29,26 @@ export default function StatsView() {
   }
 
   if (error) {
-    return <div className="text-center text-red-400 py-8 text-sm">{error}</div>;
+    return (
+      <div className="flex flex-col items-center gap-4 py-12">
+        <p className="text-red-400 text-sm font-body text-center px-4">{error}</p>
+        <button
+          onClick={fetchStats}
+          className="px-5 py-2 bg-gold-500 text-dark-900 text-sm font-semibold rounded-xl active:scale-95 transition-all"
+        >
+          Try again
+        </button>
+      </div>
+    );
   }
 
   if (!stats) return null;
 
   const statCards = [
-    { label: 'Total Checks', value: stats.total_checks, icon: '✅' },
+    { label: 'Days Logged', value: stats.days_logged, icon: '📅' },
     { label: 'Perfect Days', value: stats.perfect_days, icon: '🏆' },
-    { label: 'Current Streak', value: `${stats.current_streak}🔥`, icon: '' },
-    { label: 'Days Logged', value: stats.days_logged, icon: '📅' }
+    { label: 'Current Streak', value: `${stats.current_streak} 🔥`, icon: '' },
+    { label: 'Best Streak', value: `${stats.best_streak} 🔥`, icon: '' },
   ];
 
   return (

@@ -60,3 +60,12 @@ export const logsApi = {
 export const statsApi = {
   getStats: () => request('/api/stats')
 };
+
+export const intentionsApi = {
+  getCurrent: () => request('/api/intentions/current'),
+  setCurrent: (intention) =>
+    request('/api/intentions/current', {
+      method: 'PUT',
+      body: JSON.stringify({ intention })
+    })
+};

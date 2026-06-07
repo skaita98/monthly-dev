@@ -12,6 +12,7 @@ import StatsView from '../../components/StatsView';
 import GratitudeNote from '../../components/GratitudeNote';
 import StreakBanner from '../../components/StreakBanner';
 import ProgressBar from '../../components/ProgressBar';
+import WeeklyIntention from '../../components/WeeklyIntention';
 
 const HABITS = [
   { key: 'prayers', icon: '🕌', label: '5 Prayers a day' },
@@ -194,6 +195,8 @@ export default function DashboardPage() {
                 &ldquo;{quote}&rdquo;
               </p>
             </div>
+
+            <WeeklyIntention />
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">

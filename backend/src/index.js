@@ -8,6 +8,7 @@ const cron = require('node-cron');
 const authRoutes = require('./routes/auth');
 const logsRoutes = require('./routes/logs');
 const statsRoutes = require('./routes/stats');
+const intentionsRoutes = require('./routes/intentions');
 const { sendWeeklySummaries } = require('./services/weeklyEmail');
 const { sendDailyReminders } = require('./services/dailyReminder');
 
@@ -58,6 +59,7 @@ app.get('/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/logs', logsRoutes);
 app.use('/api/stats', statsRoutes);
+app.use('/api/intentions', intentionsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });

@@ -3,10 +3,12 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
+const cron = require('node-cron');
 
 const authRoutes = require('./routes/auth');
 const logsRoutes = require('./routes/logs');
 const statsRoutes = require('./routes/stats');
+const { sendWeeklySummaries } = require('./services/weeklyEmail');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -67,4 +69,9 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+});
+
+// Every Sunday at 8:00 PM UTC
+cron.schedule('0 20 * * 0', () => {
+  sendWeeklySummaries().catch(err => console.error('Weekly email cron failed:', err));
 });

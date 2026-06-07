@@ -62,6 +62,21 @@ export default function StatsView() {
               value={habit.days_completed}
               max={stats.days_logged || 1}
             />
+            <div className="flex items-center gap-3 mt-2">
+              {habit.current_streak > 0 && (
+                <span className="text-xs font-semibold text-orange-400 font-body">
+                  🔥 {habit.current_streak} day{habit.current_streak !== 1 ? 's' : ''} streak
+                </span>
+              )}
+              {habit.best_streak > 1 && (
+                <span className="text-xs text-gray-500 font-body">
+                  Best: {habit.best_streak}
+                </span>
+              )}
+              {habit.current_streak === 0 && habit.best_streak <= 1 && (
+                <span className="text-xs text-gray-600 font-body">No streak yet</span>
+              )}
+            </div>
           </div>
         ))}
       </div>

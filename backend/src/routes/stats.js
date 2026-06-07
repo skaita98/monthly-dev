@@ -17,6 +17,34 @@ const HABIT_FIELDS = [
   { key: 'grateful', label: 'Be grateful' }
 ];
 
+function computeHabitStreak(logs, habitKey) {
+  if (!logs || logs.length === 0) return { currentStreak: 0, bestStreak: 0 };
+
+  const sorted = [...logs].sort((a, b) => new Date(a.log_date) - new Date(b.log_date));
+
+  let bestStreak = 0;
+  let tempStreak = 0;
+  for (const log of sorted) {
+    if (log[habitKey]) {
+      tempStreak++;
+      if (tempStreak > bestStreak) bestStreak = tempStreak;
+    } else {
+      tempStreak = 0;
+    }
+  }
+
+  let currentStreak = 0;
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    if (sorted[i][habitKey]) {
+      currentStreak++;
+    } else {
+      break;
+    }
+  }
+
+  return { currentStreak, bestStreak };
+}
+
 function computeStreaks(logs) {
   const sortedLogs = [...logs].sort((a, b) => new Date(a.log_date) - new Date(b.log_date));
 
@@ -94,11 +122,14 @@ router.get('/', authMiddleware, async (req, res) => {
     const habit_breakdown = HABIT_FIELDS.map(habit => {
       const days_completed = logs.filter(log => log[habit.key] === true).length;
       const percentage = days_logged > 0 ? Math.round((days_completed / days_logged) * 100) : 0;
+      const { currentStreak, bestStreak } = computeHabitStreak(logs, habit.key);
       return {
         key: habit.key,
         label: habit.label,
         days_completed,
-        percentage
+        percentage,
+        current_streak: currentStreak,
+        best_streak: bestStreak
       };
     }).sort((a, b) => b.days_completed - a.days_completed);
 

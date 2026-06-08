@@ -67,7 +67,7 @@ export default function WeeklyIntention() {
         <div className="flex items-center gap-2">
           <span className="text-base">🎯</span>
           <span className="text-xs font-semibold text-gold-500 font-body uppercase tracking-wider">
-            This Week's Intention
+            This Week&apos;s Intention
           </span>
         </div>
         <span className="text-[10px] text-gray-600 font-body">{weekLabel}</span>

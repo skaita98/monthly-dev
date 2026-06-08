@@ -74,13 +74,14 @@ export default function DashboardPage() {
     fetch(`${API_URL}/health`).catch(() => {});
   }, []);
 
+  const totalScore = log?.total_score;
   useEffect(() => {
-    if (log && log.total_score === 10) {
+    if (totalScore === 10) {
       setShowCelebration(true);
       const timer = setTimeout(() => setShowCelebration(false), 4000);
       return () => clearTimeout(timer);
     }
-  }, [log?.total_score]);
+  }, [totalScore]);
 
   async function handleToggle(habitKey) {
     if (!log || toggling) return;

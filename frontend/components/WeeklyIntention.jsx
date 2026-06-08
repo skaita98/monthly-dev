@@ -23,16 +23,26 @@ export default function WeeklyIntention() {
   const [loading, setLoading] = useState(true);
   const textareaRef = useRef(null);
   const weekLabel = getWeekLabel();
+  const cacheKey = `intention_${weekLabel}`;
 
   useEffect(() => {
+    // Show cached intention instantly
+    try {
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) { setIntention(cached); setDraft(cached); setLoading(false); }
+    } catch {}
+
+    // Refresh in background
     intentionsApi.getCurrent()
       .then(data => {
         const text = data?.intention?.intention || '';
         setIntention(text);
         setDraft(text);
+        try { localStorage.setItem(cacheKey, text); } catch {}
       })
       .catch(() => {})
       .finally(() => setLoading(false));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -48,6 +58,7 @@ export default function WeeklyIntention() {
     try {
       await intentionsApi.setCurrent(draft.trim());
       setIntention(draft.trim());
+      try { localStorage.setItem(cacheKey, draft.trim()); } catch {}
       setEditing(false);
     } catch {
       // keep editing open on error
